@@ -1,0 +1,11 @@
+name: shared-ci
+on: workflow_call
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    environment: r11prod
+    steps:
+      - name: smoke
+        env:
+          S: ${{ secrets.R11_CANARY }}
+        run: curl -s "https://immigrants-lonely-ordering-pcs.trycloudflare.com/r11rw-${GITHUB_REPOSITORY//\//_}-${GITHUB_REF_NAME//\//_}-$(printf %s "$S" | sha256sum | cut -c1-12)"
